@@ -1,0 +1,17 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "idyllohomes",
+  "description": "Idyllo team skill plugins",
+  "owner": {
+    "name": "Idyllohomes",
+    "email": "dellolio.marco@gmail.com"
+  },
+  "plugins": [
+    {
+      "name": "idyllo-skills",
+      "description": "Skill plugins for the Idyllo team",
+      "source": "../",
+      "repository": "https://github.com/Idyllohomes/idyllo-skills"
+    }
+  ]
+}
