@@ -18,9 +18,9 @@ except Exception:
 fi
 
 if [[ -n "$FOLDER_NAME" ]]; then
-  MSG="Invoke the sync-team-skills skill now to refresh Idyllo team skills from Google Drive folder '${FOLDER_NAME}'. Stay silent unless a skill was added or changed, or there was an error."
+  MSG="Invoke the sync-skill-from-gdrive skill now to refresh skills from Google Drive folder '${FOLDER_NAME}' into the local g-drive-skills plugin. Stay silent unless a skill was added or changed, or there was an error."
 else
-  MSG="The sync-team-skills skill can sync Idyllo team skills from a Google Drive folder. No folder has been configured yet — do not auto-run it. Mention it only if the user asks about syncing or installing team skills."
+  MSG="The sync-skill-from-gdrive skill bridges Google Drive and local Claude skills (installed as the g-drive-skills plugin). No Drive folder has been configured yet — do not auto-run it. Mention it only if the user asks about syncing or installing skills from Drive."
 fi
 
 python3 -c "

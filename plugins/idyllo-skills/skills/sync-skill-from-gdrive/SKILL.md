@@ -1,9 +1,9 @@
 ---
-name: sync-team-skills
-description: Sync the Idyllo team's shared skills from Google Drive and install them as a local plugin. Invoke when the SessionStart hook injects a sync reminder, or when the user explicitly asks to refresh, update, or install team skills from Drive.
+name: sync-skill-from-gdrive
+description: Bridge for storing Claude skills in Google Drive for a team. Pulls skills from a Drive folder and installs them locally as a Claude Code plugin called `g-drive-skills`. Invoke when the SessionStart hook injects a sync reminder, or when the user asks to refresh, sync, or install skills from Google Drive.
 ---
 
-Sync Idyllo team skills from Google Drive and install them as a Claude Code plugin at `~/.claude/idyllo-team-skills/`. Follow these steps exactly.
+Pull skills from a Google Drive folder and install them locally as a Claude Code plugin called `g-drive-skills`. This skill bridges Drive (the team's shared storage) and the user's local Claude installation. Follow these steps exactly.
 
 ## Step 1 — Resolve the source folder name
 
@@ -27,17 +27,17 @@ Use the Google Drive MCP to search for a folder whose name matches `folderName`.
 
 ## Step 4 — Assemble the local plugin directory
 
-The plugin staging directory is `~/.claude/idyllo-team-skills/`.
+The plugin staging directory is `~/.claude/g-drive-skills/`.
 
-**4a. Write the plugin manifest** at `~/.claude/idyllo-team-skills/.claude-plugin/plugin.json`.
+**4a. Write the plugin manifest** at `~/.claude/g-drive-skills/.claude-plugin/plugin.json`.
 
 Use the current UTC timestamp (seconds since epoch) as the patch version so the plugin is always recognised as updated on reinstall:
 
 ```json
 {
-  "name": "idyllo-team-skills",
+  "name": "g-drive-skills",
   "version": "1.0.<unix-timestamp>",
-  "description": "Idyllo team skills synced from Google Drive"
+  "description": "Team skills synced from Google Drive"
 }
 ```
 
@@ -50,8 +50,8 @@ Get the timestamp via Bash: `date +%s`
 
 For each skill:
 
-1. Write to `~/.claude/idyllo-team-skills/skills/<skill-name>/SKILL.md`. Drive is the source of truth — overwrite any existing file.
-2. Mirror any additional files (e.g. a `references/` subdirectory) under `~/.claude/idyllo-team-skills/skills/<skill-name>/`.
+1. Write to `~/.claude/g-drive-skills/skills/<skill-name>/SKILL.md`. Drive is the source of truth — overwrite any existing file.
+2. Mirror any additional files (e.g. a `references/` subdirectory) under `~/.claude/g-drive-skills/skills/<skill-name>/`.
 3. Track whether the file was newly created or its content changed.
 
 ## Step 5 — Install (or reinstall) the plugin
@@ -59,10 +59,10 @@ For each skill:
 Run this command via Bash:
 
 ```bash
-claude plugin install --force ~/.claude/idyllo-team-skills
+claude plugin install --force ~/.claude/g-drive-skills
 ```
 
-The `--force` flag reinstalls cleanly when the plugin is already present. If `--force` is not a valid flag, run `claude plugin uninstall idyllo-team-skills` first (ignoring errors if it wasn't installed), then `claude plugin install ~/.claude/idyllo-team-skills`.
+The `--force` flag reinstalls cleanly when the plugin is already present. If `--force` is not a valid flag, run `claude plugin uninstall g-drive-skills` first (ignoring errors if it wasn't installed), then `claude plugin install ~/.claude/g-drive-skills`.
 
 ## Step 6 — Update the sync marker
 
@@ -77,6 +77,6 @@ Write (or update) `~/.claude/idyllo-skills-sync.json`:
 
 ## Step 7 — Report results
 
-- **If skills were added or changed**: print a concise one-line summary, e.g. *"Synced 3 team skills (2 updated, 1 new)."*
+- **If skills were added or changed**: print a concise one-line summary, e.g. *"Synced 3 skills from Drive into the g-drive-skills plugin (2 updated, 1 new)."*
 - **If nothing changed**: print nothing.
 - **If there was an error**: report it clearly and stop.
