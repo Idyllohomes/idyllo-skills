@@ -10,7 +10,7 @@
     {
       "name": "idyllo-skills",
       "description": "Skill plugins for the Idyllo team",
-      "source": "../",
+      "source": ".",
       "repository": "https://github.com/Idyllohomes/idyllo-skills"
     }
   ]
