@@ -1,0 +1,9 @@
+{
+  "name": "idyllo-skills",
+  "version": "0.1.0",
+  "description": "Skill plugins for Idyllo",
+  "author": {
+    "name": "Idyllohomes"
+  },
+  "repository": "https://github.com/Idyllohomes/idyllo-skills"
+}
