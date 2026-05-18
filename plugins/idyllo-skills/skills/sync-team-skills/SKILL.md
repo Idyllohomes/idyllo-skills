@@ -29,15 +29,19 @@ Use the Google Drive MCP to search for a folder whose name matches `folderName`.
 
 The plugin staging directory is `~/.claude/idyllo-team-skills/`.
 
-**4a. Write the plugin manifest** at `~/.claude/idyllo-team-skills/.claude-plugin/plugin.json`:
+**4a. Write the plugin manifest** at `~/.claude/idyllo-team-skills/.claude-plugin/plugin.json`.
+
+Use the current UTC timestamp (seconds since epoch) as the patch version so the plugin is always recognised as updated on reinstall:
 
 ```json
 {
   "name": "idyllo-team-skills",
-  "version": "1.0.0",
+  "version": "1.0.<unix-timestamp>",
   "description": "Idyllo team skills synced from Google Drive"
 }
 ```
+
+Get the timestamp via Bash: `date +%s`
 
 **4b. Write each skill** from the Drive folder. Identify skills by this rule:
 
